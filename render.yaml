@@ -1,0 +1,19 @@
+# Render Blueprint for Title Analysis Tool
+# https://render.com/docs/blueprint-spec
+
+services:
+  - type: web
+    name: title-analysis-tool
+    env: python
+    region: oregon
+    plan: starter
+    buildCommand: pip install -r requirements.txt
+    startCommand: streamlit run app.py --server.port $PORT --server.address 0.0.0.0 --server.headless true --server.enableXsrfProtection false --server.enableCORS false --server.maxUploadSize 200
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.11.6"
+      - key: LANDINGAI_API_KEY
+        sync: false
+      - key: OPENAI_API_KEY
+        sync: false
+
